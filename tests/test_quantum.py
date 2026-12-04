@@ -4,6 +4,7 @@ Verifies real mathematical calculations with zero mock or simulation.
 """
 
 import pytest
+
 from core.quantum.hamiltonian import EgalitarianQUBO
 from core.quantum.metrics import (
     calculate_atkinson_index,

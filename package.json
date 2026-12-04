@@ -1,4 +1,7 @@
 {
+  "scripts": {
+    "test": "node scripts/verify_contracts.js"
+  },
   "devDependencies": {
     "solc": "^0.8.20"
   }

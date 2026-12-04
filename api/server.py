@@ -4,14 +4,15 @@ Exposes real endpoints for Quantum Allocation Optimization,
 Post-Quantum Identity Verification, Legal Parity Auditing, and Demurrage Tokenomics.
 """
 
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel, Field
+
 from core.legal_parity.asymmetry_analyzer import LegalAsymmetryAuditor
 from core.legal_parity.auto_advocate import AutoLegalAdvocate
 from core.pqc.lattice_id import SoulboundCitizenIdentity
 from core.quantum.hamiltonian import EgalitarianQUBO
 from core.quantum.qaoa_solver import QAOAEgalitarianSolver
 from core.tokenomics.demurrage_engine import EgalitarianDemurragePool
-from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, Field
 
 app = FastAPI(
     title="Qmoosa Omni-Equality Web 4.0 API",
