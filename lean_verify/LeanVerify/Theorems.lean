@@ -1,0 +1,7 @@
+import LeanVerify.Refinement
+namespace LeanVerify
+#print axioms democratic_parity_one_human_one_vote
+#print axioms unregistered_zero_democratic_weight
+#print axioms demurrage_preserves_whale_floor
+#print axioms ml_dsa_65_lattice_params_exact
+end LeanVerify
