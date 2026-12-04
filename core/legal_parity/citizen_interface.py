@@ -4,10 +4,10 @@ Translates complex legal audits into simple, actionable steps for regular humans
 Provides concrete action paths: Pre-Signing Riders, Post-Signing Notices, and Legal Escrow Bounties.
 """
 
-from typing import Dict, List, Any
+from typing import Any
+
 from core.legal_parity.asymmetry_analyzer import LegalAsymmetryAuditor
 from core.legal_parity.auto_advocate import AutoLegalAdvocate
-
 
 PLAIN_LANGUAGE_EXPLANATIONS = {
     "MANDATORY_ARBITRATION": {
@@ -45,7 +45,7 @@ class CitizenOnboardingEngine:
         citizen_id: str,
         opposing_entity: str,
         document_title: str
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         Processes a submitted contract and creates a comprehensive, plain-language action plan.
         """

@@ -2,7 +2,6 @@
 Tests for Dynamic Macroeconomic Adaptability and Democratic Emergency Governance.
 """
 
-import pytest
 from core.tokenomics.dynamic_governance import (
     DynamicAdaptabilityEngine,
     MacroeconomicRegime,

@@ -4,14 +4,13 @@ Verifies real mathematical calculations with zero mock or simulation.
 """
 
 import pytest
-import numpy as np
+from core.quantum.hamiltonian import EgalitarianQUBO
 from core.quantum.metrics import (
-    calculate_gini,
     calculate_atkinson_index,
+    calculate_gini,
     calculate_rawlsian_min,
     calculate_sen_social_welfare,
 )
-from core.quantum.hamiltonian import EgalitarianQUBO
 from core.quantum.qaoa_solver import QAOAEgalitarianSolver
 
 
@@ -50,7 +49,7 @@ def test_qubo_matrix_construction():
     assert offset > 0.0
 
     # Convert to Ising
-    hamiltonian, h_offset = qubo.to_ising_hamiltonian()
+    hamiltonian, _h_offset = qubo.to_ising_hamiltonian()
     assert hamiltonian.num_qubits == 3
     assert len(hamiltonian) > 0
 

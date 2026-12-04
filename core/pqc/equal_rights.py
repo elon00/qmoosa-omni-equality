@@ -5,8 +5,8 @@ and rule amendments adhere to 1-Human = 1-Vote or Quadratic Funding
 with equal credit endowments, preventing plutocratic takeover.
 """
 
-from typing import Dict, List, Any
-import numpy as np
+from typing import Any
+
 from core.pqc.lattice_id import SoulboundCitizenIdentity
 
 
@@ -16,8 +16,8 @@ class DemocraticParityLedger:
     """
 
     def __init__(self):
-        self.registered_citizens: Dict[str, SoulboundCitizenIdentity] = {}
-        self.proposals: Dict[str, Dict[str, Any]] = {}
+        self.registered_citizens: dict[str, SoulboundCitizenIdentity] = {}
+        self.proposals: dict[str, dict[str, Any]] = {}
 
     def register_citizen(self, human_entropy: str) -> SoulboundCitizenIdentity:
         citizen = SoulboundCitizenIdentity(human_entropy)
@@ -26,7 +26,7 @@ class DemocraticParityLedger:
         self.registered_citizens[citizen.citizen_id] = citizen
         return citizen
 
-    def create_proposal(self, proposal_id: str, title: str, description: str, creator_id: str) -> Dict[str, Any]:
+    def create_proposal(self, proposal_id: str, title: str, description: str, creator_id: str) -> dict[str, Any]:
         if creator_id not in self.registered_citizens:
             raise PermissionError("Only registered citizens can create proposals.")
         self.proposals[proposal_id] = {
@@ -61,7 +61,7 @@ class DemocraticParityLedger:
         self.proposals[proposal_id]["votes"][citizen.citizen_id] = vote_choice
         return True
 
-    def tally(self, proposal_id: str, approval_threshold: float = 0.5) -> Dict[str, Any]:
+    def tally(self, proposal_id: str, approval_threshold: float = 0.5) -> dict[str, Any]:
         """Tallies proposal votes with equal weighting."""
         prop = self.proposals[proposal_id]
         votes = list(prop["votes"].values())

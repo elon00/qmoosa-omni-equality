@@ -4,16 +4,14 @@ Exposes real endpoints for Quantum Allocation Optimization,
 Post-Quantum Identity Verification, Legal Parity Auditing, and Demurrage Tokenomics.
 """
 
-from typing import List, Dict, Any, Optional
-from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, Field
-
-from core.quantum.hamiltonian import EgalitarianQUBO
-from core.quantum.qaoa_solver import QAOAEgalitarianSolver
-from core.pqc.lattice_id import SoulboundCitizenIdentity
 from core.legal_parity.asymmetry_analyzer import LegalAsymmetryAuditor
 from core.legal_parity.auto_advocate import AutoLegalAdvocate
+from core.pqc.lattice_id import SoulboundCitizenIdentity
+from core.quantum.hamiltonian import EgalitarianQUBO
+from core.quantum.qaoa_solver import QAOAEgalitarianSolver
 from core.tokenomics.demurrage_engine import EgalitarianDemurragePool
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel, Field
 
 app = FastAPI(
     title="Qmoosa Omni-Equality Web 4.0 API",
@@ -28,7 +26,7 @@ demurrage_pool = EgalitarianDemurragePool()
 # --- Pydantic Schemas ---
 
 class QuantumOptimizationRequest(BaseModel):
-    initial_endowments: List[float] = Field(..., description="Initial wealth/resource endowment per agent")
+    initial_endowments: list[float] = Field(..., description="Initial wealth/resource endowment per agent")
     total_budget: int = Field(..., ge=1, description="Total resource units to allocate")
     bits_per_agent: int = Field(1, ge=1, le=4, description="Binary resolution bits per agent")
     p_layers: int = Field(1, ge=1, le=4, description="QAOA circuit layer depth")
@@ -43,7 +41,7 @@ class LegalAuditRequest(BaseModel):
 
 
 class DemurrageSimulationRequest(BaseModel):
-    balances: Dict[str, float]
+    balances: dict[str, float]
     elapsed_days: float = 30.0
 
 
@@ -77,8 +75,8 @@ def optimize_resources(req: QuantumOptimizationRequest):
             "status": "SUCCESS",
             "optimization": result,
         }
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except (ValueError, RuntimeError, TypeError) as e:
+        raise HTTPException(status_code=500, detail=str(e)) from e
 
 
 @app.post("/api/legal/audit")

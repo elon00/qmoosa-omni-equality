@@ -5,7 +5,6 @@ Tests for Legal Asymmetry Auditor and Autonomous Parity Advocate.
 from core.legal_parity.asymmetry_analyzer import LegalAsymmetryAuditor
 from core.legal_parity.auto_advocate import AutoLegalAdvocate
 
-
 PREDATORY_TERMS_SAMPLE = """
 TERMS OF SERVICE AND USER WAIVER
 1. DISPUTE RESOLUTION: The user agrees that any dispute shall be resolved through binding arbitration

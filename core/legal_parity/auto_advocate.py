@@ -4,8 +4,7 @@ Synthesizes bilateral parity clauses and legal defense motions
 to protect underprivileged citizens against institutional legal dominance.
 """
 
-from typing import Dict, List, Any
-
+from typing import Any
 
 BILATERAL_REPLACEMENTS = {
     "MANDATORY_ARBITRATION": (
@@ -42,7 +41,7 @@ class AutoLegalAdvocate:
     """
 
     @classmethod
-    def generate_parity_riders(cls, detected_categories: List[str]) -> List[Dict[str, str]]:
+    def generate_parity_riders(cls, detected_categories: list[str]) -> list[dict[str, str]]:
         riders = []
         for cat in detected_categories:
             if cat in BILATERAL_REPLACEMENTS:
@@ -59,7 +58,7 @@ class AutoLegalAdvocate:
         citizen_id: str,
         opposing_entity: str,
         contract_title: str,
-        audit_results: Dict[str, Any]
+        audit_results: dict[str, Any]
     ) -> str:
         """
         Generates a formal Notice of Unconscionability and Assertion of Equal Status.

@@ -4,11 +4,9 @@ Verifies all 7 technical layers of Qmoosa Omni-Equality Protocol.
 Enforces ZERO MOCKS, ZERO SIMULATIONS, and 100% GENUINE EXECUTION.
 """
 
-import sys
 import os
-import time
 import subprocess
-import numpy as np
+import sys
 
 # Ensure stdout handles UTF-8 on Windows
 if hasattr(sys.stdout, "reconfigure"):
@@ -17,13 +15,14 @@ if hasattr(sys.stdout, "reconfigure"):
 # Ensure root directory is on PYTHONPATH
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from core.quantum.hamiltonian import EgalitarianQUBO
-from core.quantum.qaoa_solver import QAOAEgalitarianSolver
-from core.quantum.metrics import calculate_gini, calculate_atkinson_index, calculate_rawlsian_min
-from core.pqc.lattice_id import PostQuantumLatticeSigner, SoulboundCitizenIdentity
-from core.pqc.equal_rights import DemocraticParityLedger
 from core.legal_parity.asymmetry_analyzer import LegalAsymmetryAuditor
 from core.legal_parity.auto_advocate import AutoLegalAdvocate
+from core.pqc.lattice_id import SoulboundCitizenIdentity
+from core.quantum.hamiltonian import EgalitarianQUBO
+from core.quantum.metrics import (
+    calculate_gini,
+)
+from core.quantum.qaoa_solver import QAOAEgalitarianSolver
 from core.tokenomics.demurrage_engine import EgalitarianDemurragePool
 
 
@@ -71,8 +70,8 @@ class RealityGateRunner:
         endowments = [1.0, 4.0, 10.0]
         budget = 6
         qubo = EgalitarianQUBO(endowments, total_budget=budget, bits_per_agent=1)
-        Q, offset = qubo.build_qubo_matrix()
-        H, h_offset = qubo.to_ising_hamiltonian()
+        _Q, _offset = qubo.build_qubo_matrix()
+        _H, _h_offset = qubo.to_ising_hamiltonian()
         
         solver = QAOAEgalitarianSolver(qubo, p_layers=1)
         res = solver.solve(maxiter=20)
@@ -170,6 +169,7 @@ class RealityGateRunner:
                 cwd=root_dir,
                 capture_output=True,
                 text=True,
+                check=False,
             )
             if res_contract.returncode == 0:
                 contracts_ok = True
@@ -189,6 +189,7 @@ class RealityGateRunner:
             cwd=root_dir,
             capture_output=True,
             text=True,
+            check=False,
         )
         test_ok = (res_test.returncode == 0)
         summary_line = res_test.stdout.strip().split("\n")[-1] if res_test.stdout else "Tests executed"

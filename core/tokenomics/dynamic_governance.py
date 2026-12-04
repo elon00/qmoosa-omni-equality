@@ -4,9 +4,9 @@ Enables resilient parameter adjustments during economic contractions,
 pandemics, or Black Swan crises via 1-Human = 1-Vote Soulbound consensus.
 """
 
-from enum import Enum
-from typing import Dict, Any, List
 import time
+from enum import Enum
+from typing import Any
 
 
 class MacroeconomicRegime(Enum):
@@ -55,14 +55,14 @@ class DynamicAdaptabilityEngine:
 
     def __init__(self, initial_regime: MacroeconomicRegime = MacroeconomicRegime.EQUILIBRIUM):
         self.current_regime = initial_regime
-        self.regime_change_proposals: Dict[str, Dict[str, Any]] = {}
-        self.history: List[Dict[str, Any]] = [{
+        self.regime_change_proposals: dict[str, dict[str, Any]] = {}
+        self.history: list[dict[str, Any]] = [{
             "regime": initial_regime.value,
             "timestamp": int(time.time()),
             "reason": "Genesis Initialized"
         }]
 
-    def get_active_parameters(self) -> Dict[str, Any]:
+    def get_active_parameters(self) -> dict[str, Any]:
         """Returns the currently active dynamic economic parameters."""
         cfg = REGIME_CONFIGS[self.current_regime]
         return {
@@ -80,7 +80,7 @@ class DynamicAdaptabilityEngine:
         target_regime: MacroeconomicRegime,
         justification: str,
         proposer_citizen_id: str
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Creates an on-chain proposal for emergency macroeconomic transition."""
         self.regime_change_proposals[proposal_id] = {
             "id": proposal_id,

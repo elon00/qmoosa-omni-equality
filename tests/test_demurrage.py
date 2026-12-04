@@ -2,9 +2,8 @@
 Tests for Algorithmic Demurrage and Equal Flow Redistribution.
 """
 
-import pytest
-from core.tokenomics.demurrage_engine import EgalitarianDemurragePool
 from core.quantum.metrics import calculate_gini
+from core.tokenomics.demurrage_engine import EgalitarianDemurragePool
 
 
 def test_demurrage_below_threshold():
