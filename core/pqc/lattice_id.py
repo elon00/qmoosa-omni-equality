@@ -7,8 +7,7 @@ and enforces strictly equal democratic weight (weight = 1.0) for every human.
 import hashlib
 import json
 import time
-from typing import Dict, Any, Tuple
-import numpy as np
+from typing import Any
 
 from core.pqc.ml_dsa import MLDSA65KeyPair
 
@@ -29,7 +28,7 @@ class SoulboundCitizenIdentity:
         self.legal_weight = 1.0  # Invariant: Never scales with wealth or holdings
         self.registered_timestamp = int(time.time())
 
-    def create_assertion(self, statement: str) -> Dict[str, Any]:
+    def create_assertion(self, statement: str) -> dict[str, Any]:
         """Creates an ML-DSA-65 signed assertion with invariant legal parity weight."""
         payload = {
             "citizen_id": self.citizen_id,
@@ -46,7 +45,7 @@ class SoulboundCitizenIdentity:
         }
 
     @staticmethod
-    def verify_assertion(assertion: Dict[str, Any]) -> Tuple[bool, str]:
+    def verify_assertion(assertion: dict[str, Any]) -> tuple[bool, str]:
         """Verifies assertion validity and invariant equality enforcement."""
         payload = assertion["payload"]
         if payload.get("legal_weight") != 1.0:
@@ -56,7 +55,7 @@ class SoulboundCitizenIdentity:
         try:
             pk_bytes = bytes.fromhex(assertion["public_key_hex"])
             sig_bytes = bytes.fromhex(assertion["signature_hex"])
-        except Exception as e:
+        except (ValueError, KeyError, TypeError) as e:
             return False, f"Invalid hex encoding: {e}"
 
         is_valid = MLDSA65KeyPair.verify(pk_bytes, raw_bytes, sig_bytes)

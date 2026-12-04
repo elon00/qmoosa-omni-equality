@@ -4,9 +4,8 @@ Demonstrates end-to-end execution of Quantum Optimization, PQC Signatures,
 Legal Parity Audit, and Demurrage Redistribution.
 """
 
-import sys
 import os
-import json
+import sys
 
 # Ensure stdout handles UTF-8 on Windows
 if hasattr(sys.stdout, "reconfigure"):
@@ -15,11 +14,11 @@ if hasattr(sys.stdout, "reconfigure"):
 # Ensure project root is in path
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from core.quantum.hamiltonian import EgalitarianQUBO
-from core.quantum.qaoa_solver import QAOAEgalitarianSolver
-from core.pqc.lattice_id import SoulboundCitizenIdentity
 from core.legal_parity.asymmetry_analyzer import LegalAsymmetryAuditor
 from core.legal_parity.auto_advocate import AutoLegalAdvocate
+from core.pqc.lattice_id import SoulboundCitizenIdentity
+from core.quantum.hamiltonian import EgalitarianQUBO
+from core.quantum.qaoa_solver import QAOAEgalitarianSolver
 from core.tokenomics.demurrage_engine import EgalitarianDemurragePool
 
 
@@ -53,7 +52,7 @@ def main():
     print(f"  Citizen Sovereign ID: {citizen.citizen_id}")
     print(f"  Democratic Weight: {citizen.legal_weight} (Invariant: strictly 1.0, non-accumulable)")
     assertion = citizen.create_assertion("Assertion of Universal Dignity & Resource Right")
-    valid, msg = SoulboundCitizenIdentity.verify_assertion(assertion)
+    valid, _msg = SoulboundCitizenIdentity.verify_assertion(assertion)
     print(f"  NIST FIPS 204 Lattice Signature Verification: {'VALID' if valid else 'INVALID'}")
 
     # 3. Legal Parity Audit

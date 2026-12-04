@@ -4,16 +4,17 @@ Builds and optimizes variational quantum circuits using Qiskit and Scipy.
 Calculates optimal egalitarian resource distribution without mocks or simulations.
 """
 
-from typing import Dict, Any, Tuple
+from typing import Any
+
 import numpy as np
-from scipy.optimize import minimize
 from qiskit import QuantumCircuit
 from qiskit.quantum_info import Statevector
+from scipy.optimize import minimize
 
 from core.quantum.hamiltonian import EgalitarianQUBO
 from core.quantum.metrics import (
-    calculate_gini,
     calculate_atkinson_index,
+    calculate_gini,
     calculate_rawlsian_min,
     calculate_sen_social_welfare,
 )
@@ -83,7 +84,7 @@ class QAOAEgalitarianSolver:
         energy = float(np.real(sv.expectation_value(self.hamiltonian)))
         return energy + self.offset
 
-    def solve(self, maxiter: int = 60) -> Dict[str, Any]:
+    def solve(self, maxiter: int = 60) -> dict[str, Any]:
         """
         Optimizes the variational parameters using COBYLA and samples the ground state.
         """

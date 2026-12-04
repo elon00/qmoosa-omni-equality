@@ -4,7 +4,6 @@ Tests for Citizen Onboarding Engine and Plain-Language Usability.
 
 from core.legal_parity.citizen_interface import CitizenOnboardingEngine
 
-
 SAMPLE_EXPLOITATIVE_LEASE = """
 RENTAL AGREEMENT AND WAIVER
 Tenant agrees to mandatory binding arbitration and waives all rights to a court trial or jury.

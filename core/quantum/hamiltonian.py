@@ -4,7 +4,6 @@ Converts social inequality minimization and budget preservation constraints
 into an Ising Spin Hamiltonian mapped to Pauli-Z operators for QAOA / VQE.
 """
 
-from typing import Dict, List, Tuple
 import numpy as np
 from qiskit.quantum_info import SparsePauliOp
 
@@ -17,7 +16,7 @@ class EgalitarianQUBO:
 
     def __init__(
         self,
-        initial_endowments: List[float],
+        initial_endowments: list[float],
         total_budget: int,
         bits_per_agent: int = 1,
         lambda_inequality: float = 1.0,
@@ -45,7 +44,7 @@ class EgalitarianQUBO:
         self.lambda_floor = lambda_poverty_floor
         self.poverty_floor = poverty_floor
 
-    def _get_agent_and_bit(self, qubit_idx: int) -> Tuple[int, int]:
+    def _get_agent_and_bit(self, qubit_idx: int) -> tuple[int, int]:
         agent_idx = qubit_idx // self.bits_per_agent
         bit_idx = qubit_idx % self.bits_per_agent
         return agent_idx, bit_idx
@@ -53,7 +52,7 @@ class EgalitarianQUBO:
     def _bit_weight(self, bit_idx: int) -> float:
         return float(2 ** bit_idx)
 
-    def build_qubo_matrix(self) -> Tuple[np.ndarray, float]:
+    def build_qubo_matrix(self) -> tuple[np.ndarray, float]:
         """
         Constructs the upper-triangular QUBO matrix Q such that Cost(z) = z^T Q z + c.
         Returns:
@@ -127,7 +126,7 @@ class EgalitarianQUBO:
 
         return Q, constant
 
-    def to_ising_hamiltonian(self) -> Tuple[SparsePauliOp, float]:
+    def to_ising_hamiltonian(self) -> tuple[SparsePauliOp, float]:
         """
         Converts the QUBO problem into an Ising Spin Hamiltonian:
         Using z_k = (I - sigma_k^z) / 2

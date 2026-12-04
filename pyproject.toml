@@ -24,3 +24,13 @@ dev = [
     "pytest>=8.0.0",
     "pytest-asyncio>=0.23.0"
 ]
+
+[tool.setuptools.packages.find]
+include = ["core*", "api*", "ui*"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["core", "api", "ui"]
+known-third-party = ["fastapi", "numpy", "pydantic", "pytest", "qiskit", "qiskit_aer", "scipy", "uvicorn"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

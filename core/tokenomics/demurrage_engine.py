@@ -6,7 +6,8 @@ and redistributes accumulated demurrage dividends equally to all verified citize
 
 import math
 import time
-from typing import Dict, List, Tuple, Any
+from typing import Any
+
 from core.quantum.metrics import calculate_gini
 
 
@@ -29,22 +30,22 @@ class EgalitarianDemurragePool:
         self.decay_lambda = math.log(1.0 + annual_decay_rate) / self.seconds_in_year
         self.redistribution_ratio = redistribution_ratio
 
-        self.balances: Dict[str, float] = {}
-        self.last_update: Dict[str, float] = {}
+        self.balances: dict[str, float] = {}
+        self.last_update: dict[str, float] = {}
         self.verified_citizens: set = set()
         self.accumulated_pool: float = 0.0
         self.total_burned: float = 0.0
 
-    def register_citizen(self, citizen_id: str, initial_balance: float = 0.0, timestamp: float = None):
+    def register_citizen(self, citizen_id: str, initial_balance: float = 0.0, timestamp: float | None = None):
         self.verified_citizens.add(citizen_id)
         self.balances[citizen_id] = initial_balance
         self.last_update[citizen_id] = timestamp if timestamp is not None else time.time()
 
-    def set_balance(self, entity_id: str, balance: float, timestamp: float = None):
+    def set_balance(self, entity_id: str, balance: float, timestamp: float | None = None):
         self.balances[entity_id] = balance
         self.last_update[entity_id] = timestamp if timestamp is not None else time.time()
 
-    def compute_decay(self, entity_id: str, current_time: float = None) -> Tuple[float, float]:
+    def compute_decay(self, entity_id: str, current_time: float | None = None) -> tuple[float, float]:
         """
         Calculates accrued decay for an entity since last update.
         Returns:
@@ -67,7 +68,7 @@ class EgalitarianDemurragePool:
         new_bal = self.holding_threshold + new_excess
         return decay_amount, new_bal
 
-    def apply_decay_and_redistribute(self, current_time: float = None) -> Dict[str, Any]:
+    def apply_decay_and_redistribute(self, current_time: float | None = None) -> dict[str, Any]:
         """
         Executes decay across all accounts, pools the proceeds,
         burns the deflationary portion, and evenly disburses equal dividends.

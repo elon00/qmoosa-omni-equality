@@ -4,11 +4,12 @@ Mathematical implementations of Gini Coefficient, Atkinson Index,
 Rawlsian Maximin, and Social Welfare Functions.
 """
 
-from typing import Sequence, Union
+from collections.abc import Sequence
+
 import numpy as np
 
 
-def calculate_gini(values: Union[Sequence[float], np.ndarray]) -> float:
+def calculate_gini(values: Sequence[float] | np.ndarray) -> float:
     """
     Computes the exact Gini coefficient for a distribution of resources or income.
     
@@ -42,7 +43,7 @@ def calculate_gini(values: Union[Sequence[float], np.ndarray]) -> float:
 
 
 def calculate_atkinson_index(
-    values: Union[Sequence[float], np.ndarray],
+    values: Sequence[float] | np.ndarray,
     epsilon: float = 0.5
 ) -> float:
     """
@@ -64,8 +65,7 @@ def calculate_atkinson_index(
     mu = np.mean(arr)
     if mu <= 0:
         return 0.0
-    
-    n = len(arr)
+
     if abs(epsilon - 1.0) < 1e-6:
         # Limit as epsilon -> 1 is geometric mean
         geom_mean = np.exp(np.mean(np.log(arr)))
@@ -77,7 +77,7 @@ def calculate_atkinson_index(
         return float(np.clip(1.0 - (y_e / mu), 0.0, 1.0))
 
 
-def calculate_rawlsian_min(values: Union[Sequence[float], np.ndarray]) -> float:
+def calculate_rawlsian_min(values: Sequence[float] | np.ndarray) -> float:
     """
     Rawlsian Maximin metric: Returns the minimum utility/resource held by any agent.
     A social state S_1 is preferred over S_2 if min(S_1) > min(S_2).
@@ -88,7 +88,7 @@ def calculate_rawlsian_min(values: Union[Sequence[float], np.ndarray]) -> float:
     return float(np.min(arr))
 
 
-def calculate_sen_social_welfare(values: Union[Sequence[float], np.ndarray]) -> float:
+def calculate_sen_social_welfare(values: Sequence[float] | np.ndarray) -> float:
     """
     Sen's Social Welfare Function:
         W = mu * (1 - Gini)

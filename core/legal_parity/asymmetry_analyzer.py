@@ -6,8 +6,7 @@ Calculates the Legal Asymmetry Index and identifies exploitative clauses.
 """
 
 import re
-from typing import Dict, List, Any
-
+from typing import Any
 
 ASYMMETRIC_CLAUSE_PATTERNS = {
     "MANDATORY_ARBITRATION": [
@@ -54,7 +53,7 @@ class LegalAsymmetryAuditor:
     protections and status that institutional/rich parties enjoy.
     """
 
-    def __init__(self, weights: Dict[str, float] = None):
+    def __init__(self, weights: dict[str, float] | None = None):
         self.weights = weights or {
             "MANDATORY_ARBITRATION": 0.20,
             "CLASS_ACTION_WAIVER": 0.20,
@@ -64,14 +63,14 @@ class LegalAsymmetryAuditor:
             "UNILATERAL_FEE_SHIFTING": 0.15,
         }
 
-    def audit_contract(self, text: str) -> Dict[str, Any]:
+    def audit_contract(self, text: str) -> dict[str, Any]:
         """
         Scans contract text and computes the Legal Asymmetry Index in range [0.0, 1.0].
         0.0 = Symmetrical, bilateral equality.
         1.0 = Severe systemic predatoriness / class asymmetry.
         """
         text_lower = text.lower()
-        findings: Dict[str, List[str]] = {}
+        findings: dict[str, list[str]] = {}
         detected_categories = []
 
         for category, patterns in ASYMMETRIC_CLAUSE_PATTERNS.items():
