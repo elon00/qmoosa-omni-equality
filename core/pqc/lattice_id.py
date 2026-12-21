@@ -20,9 +20,10 @@ class SoulboundCitizenIdentity:
     """
 
     def __init__(self, human_entropy: str):
-        entropy_bytes = hashlib.sha3_256(human_entropy.encode()).digest()
-        # Keypair generated deterministically from verified proof-of-humanity entropy
-        self.keypair = MLDSA65KeyPair.generate(seed=entropy_bytes)
+        # Store the subject identifier as a non-secret commitment only.
+        # NEVER derive an asymmetric signing key from a low-entropy string hash.
+        self.subject_commitment = hashlib.sha3_256(human_entropy.encode()).hexdigest()
+        self.keypair = MLDSA65KeyPair.generate()
         self.public_key_bytes = self.keypair.public_key_bytes
         self.citizen_id = "0x" + hashlib.sha3_256(self.public_key_bytes).hexdigest()[:40]
         self.legal_weight = 1.0  # Invariant: Never scales with wealth or holdings
