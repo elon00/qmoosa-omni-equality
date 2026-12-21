@@ -93,22 +93,25 @@ class RealityGateRunner:
         # -------------------------------------------------------------
         print("\nLayer 3: Post-Quantum Lattice Cryptography & 1-Human=1-Vote...")
         from core.pqc.ml_dsa import MLDSA65KeyPair
-        pair = MLDSA65KeyPair.generate(seed=b"REALITY_GATE_PQC_TEST_SEED_123456789")
+        pair = MLDSA65KeyPair.generate()
         test_payload = b"Equality Manifesto: Inalienable Democratic Standing"
         sig = pair.sign(test_payload)
         sig_valid = MLDSA65KeyPair.verify(pair.public_key_bytes, test_payload, sig)
         sig_tamper_rejected = not MLDSA65KeyPair.verify(pair.public_key_bytes, b"Altered Message", sig)
+        corrupted = bytearray(sig)
+        corrupted[len(corrupted) // 2] ^= 0x01
+        sig_flip_rejected = not MLDSA65KeyPair.verify(pair.public_key_bytes, test_payload, bytes(corrupted))
         wrong_pair = MLDSA65KeyPair.generate()
         wrong_key_rejected = not MLDSA65KeyPair.verify(wrong_pair.public_key_bytes, test_payload, sig)
 
         citizen = SoulboundCitizenIdentity("human_proof_entropy_reality_check_01")
         assertion = citizen.create_assertion("Equitable Land & Resource Guarantee")
         assert_valid, _ = SoulboundCitizenIdentity.verify_assertion(assertion)
-        pqc_ok = sig_valid and sig_tamper_rejected and wrong_key_rejected and assert_valid and (citizen.legal_weight == 1.0)
+        pqc_ok = sig_valid and sig_tamper_rejected and sig_flip_rejected and wrong_key_rejected and assert_valid and (citizen.legal_weight == 1.0)
         self.record_step(
             "Layer 3: PQC Lattice Signatures",
             pqc_ok,
-            f"NIST FIPS 204 ML-DSA-65 Verified: Citizen ID={citizen.citizen_id[:14]}... Weight={citizen.legal_weight}"
+            f"pqcrypto ML-DSA-65 (FIPS 204) Verified: Citizen ID={citizen.citizen_id[:14]}... Weight={citizen.legal_weight}"
         )
 
         # -------------------------------------------------------------
