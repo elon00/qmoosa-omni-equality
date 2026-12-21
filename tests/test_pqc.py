@@ -6,7 +6,12 @@ import pytest
 
 from core.pqc.equal_rights import DemocraticParityLedger
 from core.pqc.lattice_id import SoulboundCitizenIdentity
-from core.pqc.ml_dsa import PUBLIC_KEY_SIZE, SECRET_KEY_SIZE, SIGNATURE_SIZE, MLDSA65KeyPair
+from core.pqc.ml_dsa import (
+    PUBLIC_KEY_SIZE,
+    SECRET_KEY_SIZE,
+    SIGNATURE_SIZE,
+    MLDSA65KeyPair,
+)
 
 
 def test_ml_dsa_65_signature_lifecycle():
